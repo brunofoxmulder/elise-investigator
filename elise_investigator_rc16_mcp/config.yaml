@@ -1,0 +1,37 @@
+name: "Élise Investigator RC16 (candidate MCP)"
+version: "0.3.0-rc.16"
+slug: "elise_investigator_rc16_mcp"
+description: "Candidate en lecture seule, compatible avec les traces HA-MCP 9.5."
+arch:
+  - amd64
+image: "ghcr.io/brunofoxmulder/elise-investigator-rc15-test"
+init: false
+startup: application
+boot: manual
+stage: experimental
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+ingress_entry: /
+panel_icon: mdi:magnify-scan
+panel_title: Élise Investigator RC16
+panel_admin: true
+apparmor: true
+ports:
+  8099/tcp: null
+ports_description:
+  8099/tcp: "API locale désactivée par défaut"
+options:
+  log_level: info
+  default_window_minutes: 30
+  max_reverse_candidates: 25
+  mcp_connect_url: ""
+schema:
+  log_level: list(debug|info|warning|error)
+  default_window_minutes: int(5,180)
+  max_reverse_candidates: int(5,100)
+  mcp_connect_url: password?
+
+# Candidate indépendante : ne remplace pas l’identifiant ni l’image de la RC15.
+# Image amd64 validée : sha256:c593dd486917d83764ffd5390345d25bcf168f6e07f9cff32ecb6248769e1fab.
+# Construction : 9ad8852c0f10b29ec78fec22633f3d638f882fe0 (GitHub Actions 49042966029).
