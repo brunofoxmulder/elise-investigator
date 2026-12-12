@@ -126,15 +126,14 @@ class FakeProtocol:
         self.calls.append((name, dict(arguments)))
         if arguments.get("run_id"):
             trace = motion_trace(after=self.after, target=self.target)
-            action = trace["trace"]["action/0"][0]
             return {
                 "structuredContent": {
                     "success": True,
-                    "automation_id": arguments["automation_id"],
+                    "entity_id": arguments["entity_id"],
                     "run_id": "run-mcp",
                     "timestamp": trace["timestamp"],
                     "trigger": trace["trigger"],
-                    "action_trace": [action],
+                    "trace": trace["trace"],
                 }
             }
         return {
@@ -304,9 +303,11 @@ class TestDev36TargetedMemory(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.reason, "un mouvement a été détecté")
         self.assertEqual(result.trigger["trace_backend"], "ha_mcp")
         self.assertEqual(len(protocol.calls), 2)
-        self.assertEqual(protocol.calls[0][1]["automation_id"], "automation.hotte_mouvement")
+        self.assertEqual(protocol.calls[0][1]["entity_id"], "automation.hotte_mouvement")
         self.assertEqual(protocol.calls[0][1]["limit"], 3)
         self.assertEqual(protocol.calls[1][1]["run_id"], "run-mcp")
+        self.assertIn("trace", protocol.calls[1][1]["sections"].split(","))
+        self.assertNotIn("deduplicate", protocol.calls[1][1])
         rec.close()
 
     async def test_state_and_brightness_same_context_trigger_one_enrichment_run(self):

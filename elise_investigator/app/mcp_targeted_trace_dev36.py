@@ -43,16 +43,17 @@ def _trace_distance(event_time: datetime, trace: dict[str, Any]) -> float | None
 
 
 def _rawish_detail(payload: dict[str, Any]) -> dict[str, Any]:
-    """Rebuild the small raw-trace shape used by Investigator's proven parsers.
-
-    HA-MCP deliberately formats trace nodes, but keeps path/result/variables.
-    Re-indexing them by path restores the runtime structure without inventing data.
-    """
+    """Normalize native Core traces and older formatted action traces."""
     detail: dict[str, Any] = {
         key: payload.get(key)
-        for key in ("run_id", "timestamp", "state", "trigger", "config", "error")
+        for key in ("run_id", "timestamp", "state", "trigger", "config", "context", "script_execution", "error")
         if payload.get(key) is not None
     }
+    native_trace = payload.get("trace")
+    if isinstance(native_trace, dict) and native_trace:
+        detail["trace"] = native_trace
+        return detail
+
     trace: dict[str, list[dict[str, Any]]] = {}
     actions = payload.get("action_trace")
     if isinstance(actions, list):
@@ -101,7 +102,7 @@ class MCPTargetedTraceReader:
             raw = await protocol.call_tool(
                 _TRACE_TOOL,
                 {
-                    "automation_id": source_entity_id,
+                    "entity_id": source_entity_id,
                     "limit": 3,
                     "offset": 0,
                     "order": "newest",
@@ -129,15 +130,15 @@ class MCPTargetedTraceReader:
             raw_detail = await protocol.call_tool(
                 _TRACE_TOOL,
                 {
-                    "automation_id": source_entity_id,
+                    "entity_id": source_entity_id,
                     "run_id": run_id,
-                    "deduplicate": True,
-                    "detailed": False,
-                    "sections": "trigger,conditions,actions,config,error",
+                    "sections": "trigger,timestamp,state,script_execution,config,trace,context",
                 },
             )
             self.detail_calls += 1
             detail_payload = _unwrap_tool_result(raw_detail)
+            if detail_payload.get("success") is False or detail_payload.get("run_id") != run_id:
+                return None
             detail = _rawish_detail(detail_payload)
             if not _targets_entity(detail, target_entity_id):
                 return None
