@@ -1,5 +1,5 @@
-name: "Élise Investigator RC16 (candidate MCP)"
-version: "0.3.0-rc.16"
+name: "Élise Investigator RC17 (candidate MCP)"
+version: "0.3.0-rc.17"
 slug: "elise_investigator_rc16_mcp"
 description: "Candidate en lecture seule, compatible avec les traces HA-MCP 9.5."
 arch:
@@ -14,7 +14,7 @@ ingress: true
 ingress_port: 8099
 ingress_entry: /
 panel_icon: mdi:magnify-scan
-panel_title: Élise Investigator RC16
+panel_title: Élise Investigator RC17
 panel_admin: true
 apparmor: true
 ports:
