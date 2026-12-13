@@ -1,7 +1,7 @@
-name: "Élise Investigator RC16 (candidate MCP)"
-version: "0.3.0-rc.16"
+name: "Élise Investigator RC17 (candidate MCP)"
+version: "0.3.0-rc.17"
 slug: "elise_investigator_rc16_mcp"
-description: "Candidate en lecture seule, compatible avec les traces HA-MCP 9.5."
+description: "Candidate en lecture seule : démarrage HAOS corrigé et traces HA-MCP 9.5."
 arch:
   - amd64
 image: "ghcr.io/brunofoxmulder/elise-investigator-rc15-test"
@@ -14,7 +14,7 @@ ingress: true
 ingress_port: 8099
 ingress_entry: /
 panel_icon: mdi:magnify-scan
-panel_title: Élise Investigator RC16
+panel_title: Élise Investigator RC17
 panel_admin: true
 apparmor: true
 ports:
@@ -33,5 +33,5 @@ schema:
   mcp_connect_url: password?
 
 # Candidate indépendante : ne remplace pas l’identifiant ni l’image de la RC15.
-# Image amd64 validée : sha256:c593dd486917d83764ffd5390345d25bcf168f6e07f9cff32ecb6248769e1fab.
-# Construction : 9ad8852c0f10b29ec78fec22633f3d638f882fe0 (GitHub Actions 49042966029).
+# Image amd64 validée : sha256:eb733c082e54bf79c6319f69839eafd3c479183496b785239efe0ead39b5ffb9.
+# Construction : fdc13f0eba9b849949322e7f53994f99d11d9de0 (GitHub Actions 49044471168).
